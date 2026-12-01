@@ -4,15 +4,19 @@
 
 # Tiny Checkers — a 4 KB checkers engine
 
-An 8x8 English draughts engine in 4,068 bytes of stdlib-only Python
-(`main.py`), built for make.fun's "strongest checkers engine in 4 KB"
-bounty. Alpha-beta with a transposition table, history move ordering and
-quiescence through forced captures; every multi-jump is folded into one
-macro-move, and a move that crowns a man earns a depth extension. The
-search runs on a fixed node budget scaled by pieces left (8k–30k), never
-on a clock, so a replay plays the same moves. Locally it beat the house
-baseline (checkers-lite, depth 7) 4–0 with 4 draws in 8 games, and scored
-Elo 1061–1078 on the kit's practice trials.
+An 8x8 English draughts engine in 3,722 bytes of stdlib-only Python
+(`main.py`, LZMA-packed from the readable `engine_src.py` with the kit's
+own `makefun compress`). Alpha-beta with a transposition table,
+killer + history move ordering and quiescence through forced captures;
+every multi-jump is folded into one macro-move, and a move that crowns
+a man earns a depth extension. The eval is material (man 100, king 200)
+plus piece-square terms and a trade bonus that grows as pieces leave
+the board. The search runs on a fixed per-move node budget scaled by
+pieces left (23k–62k, with predictive stopping so a doomed iteration is
+never started), never on a clock, so a replay plays the same moves.
+Locally it scored Elo 1152–1259 on the kit's practice trials (mean
+~1200 over three trials) and beat the house baseline (checkers-lite,
+depth 7) 2–0 with 2 draws in 4 games.
 
 ## Run it
 
